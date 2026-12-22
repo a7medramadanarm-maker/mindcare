@@ -1,12 +1,1135 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="UTF-8">
-<meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#6f897b"><title>MindCare | لوحة الإدارة</title><link rel="icon" href="favicon-48.png?v=20261011" type="image/png" sizes="48x48">
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#4f685d">
+    <title>MindCare | لوحة الإدارة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="icon" href="favicon-48.png?v=20261011" type="image/png" sizes="48x48">
     <link rel="icon" href="favicon.png?v=20261011" type="image/png" sizes="192x192">
     <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261222">
-    <link rel="stylesheet" href="style.css?v=20261222"><style>[hidden]{display:none!important}.form-group .hint{color:#8a9690;font-size:12px}
-.admin-page{min-height:100vh;background:#f8f6f1}.admin-header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid #e3e8e5;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:18px}.admin-brand h1{margin:0;color:#4f685d}.admin-brand small{color:#718079}.admin-actions,.admin-tabs,.actions{display:flex;gap:8px;flex-wrap:wrap}.admin-container{width:min(1400px,92%);margin:28px auto 60px}.admin-login{min-height:100vh;display:grid;place-items:center;padding:24px}.login-card,.panel-card,.stat-card{background:#fff;border:1px solid #e3e8e5;border-radius:18px;padding:24px;box-shadow:0 12px 35px rgba(38,49,45,.06)}.login-card{width:min(440px,100%)}.login-card h1{color:#4f685d}.admin-form{display:grid;gap:14px}.form-group{display:grid;gap:6px}.form-group input,.form-group textarea,.form-group select{width:100%;box-sizing:border-box;border:1px solid #dfe6e2;border-radius:10px;padding:11px;font:inherit}.form-group textarea{min-height:90px;resize:vertical}.btn{border:0;border-radius:10px;padding:10px 15px;background:#6f897b;color:#fff;font:inherit;font-weight:700;cursor:pointer}.btn.secondary{background:#718079}.btn.danger{background:#b85c5c}.btn.light{background:#e9f0ec;color:#4f685d}.error,.success{display:none;margin-top:10px;padding:10px;border-radius:9px}.error{background:#fbeaea;color:#a43f3f}.success{background:#e9f0ec;color:#4f685d}.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}.stat-card span{display:block;color:#718079}.stat-card strong{font-size:1.8rem;color:#4f685d}.admin-tabs{overflow:auto;margin-bottom:18px}.admin-tabs button.active{background:#4f685d}.admin-panel{display:none}.admin-panel.active{display:block}.admin-form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.full{grid-column:1/-1}.table-wrap{overflow:auto}.admin-table{width:100%;min-width:850px;border-collapse:collapse}.admin-table th,.admin-table td{padding:11px;border-bottom:1px solid #e3e8e5;text-align:right;vertical-align:top}.admin-table th{color:#4f685d;background:#fafcfb}.status{display:inline-block;padding:4px 8px;border-radius:999px;font-size:.8rem}.status-pending{background:#f4ecd9;color:#876c31}.status-confirmed{background:#e3f1e9;color:#47705a}.status-cancelled{background:#f8e4e4;color:#9c4a4a}.admin-item{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #e3e8e5}@media(max-width:800px){.stats-grid{grid-template-columns:repeat(2,1fr)}.admin-form-grid{grid-template-columns:1fr}.full{grid-column:auto}.admin-header{align-items:flex-start;flex-direction:column}}@media(max-width:500px){.stats-grid{grid-template-columns:1fr}.admin-container{width:94%}}
-</style></head><body class="admin-page"><section id="login" class="admin-login"><div class="login-card"><h1>MindCare</h1><p>تسجيل الدخول إلى لوحة الإدارة</p><form id="loginForm" class="admin-form"><div class="form-group"><label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="email" required></div><div class="form-group"><label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" required></div><button class="btn" type="submit">تسجيل الدخول</button><div id="loginError" class="error" role="alert"></div></form></div></section>
-<div id="app" hidden><header class="admin-header"><div class="admin-brand"><h1>MindCare</h1><small>لوحة إدارة الحجوزات والمحتوى</small></div><div class="admin-actions"><a class="btn light" href="index.html">الموقع</a><button id="logout" class="btn danger">تسجيل الخروج</button></div></header><main class="admin-container"><section class="stats-grid"><div class="stat-card"><span>إجمالي الحجوزات</span><strong id="bookingCount">0</strong></div><div class="stat-card"><span>قيد المراجعة</span><strong id="pendingCount">0</strong></div><div class="stat-card"><span>المواعيد المتاحة</span><strong id="slotCount">0</strong></div><div class="stat-card"><span>الأقسام النشطة</span><strong id="topicCount">0</strong></div></section><nav class="admin-tabs"><button class="btn active" data-tab="bookings">الحجوزات</button><button class="btn light" data-tab="slots">المواعيد</button><button class="btn light" data-tab="providers">المختصون</button><button class="btn light" data-tab="topics">الأقسام</button></nav>
-<section id="panel-bookings" class="admin-panel active"><div class="panel-card"><h2>الحجوزات</h2><div class="table-wrap"><table class="admin-table"><thead><tr><th>العميل</th><th>الهاتف</th><th>المختص</th><th>الموعد</th><th>الرسالة</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="bookingRows"><tr><td colspan="7">جاري التحميل...</td></tr></tbody></table></div></div></section>
-<section id="panel-slots" class="admin-panel"><div class="panel-card"><h2>إضافة مواعيد متاحة</h2><form id="slotForm" class="admin-form-grid"><div class="form-group"><label for="slotProvider">المختص</label><select id="slotProvider" required></select></div><div class="form-group"><label for="slotDate">التاريخ</label><input id="slotDate" type="date" required></div><div class="form-group full"><label for="slotTimes">الأوقات</label><input id="slotTimes" placeholder="10:00, 11:00, 12:00" required></div><div class="full"><button class="btn" type="submit">إضافة المواعيد</button><div id="slotMessage" class="success"></div></div></form></div><div class="panel-card"><h2>المواعيد الحالية</h2><div class="table-wrap"><table class="admin-table"><thead><tr><th>المختص</th><th>التاريخ</th><th>الوقت</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="slotRows"></tbody></table></div></div></section>
-<section id="panel-providers" class="admin-panel"><div class="panel-card"><h2 id="providerFormTitle">إضافة مختص</h2><form id="providerForm" class="admin-form-grid"><div class="form-group"><label for="providerNameAr">الاسم بالعربية</label><input id="providerNameAr" required></div><div class="form-group"><label for="providerNameEn">Name (English)</label><input id="providerNameEn" dir="ltr"></div><div class="form-group"><label for="providerSpecialtyAr">الصفة</label><input id="providerSpecialtyAr"></div><div class="form-group"><label for="providerSpecialtyEn">Title (English)</label><input id="providerSpecialtyEn" dir="ltr"></div><div class="form-group"><label for="providerQualificationsAr">المؤهلات الأكاديمية</label><textarea id="providerQualificationsAr"></textarea><small class="hint">سطر لكل نقطة</small></div><div class="form-group"><label for="providerQualificationsEn">Academic qualifications (English)</label><textarea id="providerQualificationsEn" dir="ltr"></textarea><small class="hint">one line per point</small></div><div class="form-group"><label for="providerBioAr">عن المعالجة</label><textarea id="providerBioAr"></textarea></div><div class="form-group"><label for="providerBioEn">About the therapist (English)</label><textarea id="providerBioEn" dir="ltr"></textarea></div><div class="form-group"><label for="providerAreasAr">المجالات ومحاور الدعم</label><textarea id="providerAreasAr"></textarea><small class="hint">سطر لكل نقطة</small></div><div class="form-group"><label for="providerAreasEn">Areas of support (English)</label><textarea id="providerAreasEn" dir="ltr"></textarea><small class="hint">one line per point</small></div><div class="form-group"><label for="providerApproachAr">المنهج العلاجي</label><textarea id="providerApproachAr"></textarea><small class="hint">سطر لكل نقطة</small></div><div class="form-group"><label for="providerApproachEn">Therapeutic approach (English)</label><textarea id="providerApproachEn" dir="ltr"></textarea><small class="hint">one line per point</small></div><div class="form-group"><label for="providerPhilosophyAr">فلسفة العمل</label><textarea id="providerPhilosophyAr"></textarea></div><div class="form-group"><label for="providerPhilosophyEn">Work philosophy (English)</label><textarea id="providerPhilosophyEn" dir="ltr"></textarea></div><div class="full"><button class="btn" type="submit" id="providerSubmit">إضافة المختص</button> <button class="btn light" type="button" id="providerCancelEdit" hidden>إلغاء التعديل</button><div id="providerMessage" class="success"></div></div></form></div><div class="panel-card"><h2>المختصون</h2><div id="providerRows"></div></div></section>
-<section id="panel-topics" class="admin-panel"><div class="panel-card"><h2 id="topicFormTitle">إضافة قسم</h2><form id="topicForm" class="admin-form-grid"><div class="form-group"><label for="topicKey">المعرّف</label><input id="topicKey" placeholder="my-topic" dir="ltr" required><small class="hint">حروف إنجليزية وأرقام وشرطة (-) فقط. القسم بمعرّف جديد يظهر كقسم إضافي في الموقع.</small></div><div class="form-group"><label for="topicTitleAr">العنوان بالعربية</label><input id="topicTitleAr" required></div><div class="form-group"><label for="topicTitleEn">Title (English)</label><input id="topicTitleEn" dir="ltr"></div><div class="form-group"><label for="topicDescriptionAr">الوصف</label><textarea id="topicDescriptionAr"></textarea></div><div class="form-group"><label for="topicDescriptionEn">Description (English)</label><textarea id="topicDescriptionEn" dir="ltr"></textarea></div><div class="full"><button class="btn" type="submit" id="topicSubmit">حفظ القسم</button> <button class="btn light" type="button" id="topicCancelEdit" hidden>إلغاء التعديل</button><div id="topicMessage" class="success"></div></div></form></div><div class="panel-card"><h2>الأقسام الحالية</h2><div id="topicRows"></div></div></section></main></div><script src="firebase-config.js?v=20261222"></script><script type="module" src="admin-firebase.js?v=20261222"></script></body></html>
+    <style>
+        :root {
+            --bg: #f4f3ee;
+            --surface: #ffffff;
+            --surface-soft: #f7f9f7;
+            --border: #e1e8e3;
+            --border-strong: #cdd9d1;
+            --sage: #6f897b;
+            --sage-deep: #435e52;
+            --sage-dark: #334a40;
+            --sage-tint: #ebf2ee;
+            --text: #21302a;
+            --text-soft: #54655e;
+            --muted: #7c8b85;
+            --amber-bg: #fff5e0;
+            --amber-text: #8b5e11;
+            --green-bg: #e7f4ec;
+            --green-text: #2c6847;
+            --red: #b94f4f;
+            --red-hover: #9f3e3e;
+            --red-bg: #fcecec;
+            --red-border: #f0d0d0;
+            --shadow-sm: 0 2px 10px rgba(33, 48, 42, 0.04);
+            --shadow-md: 0 10px 30px rgba(33, 48, 42, 0.06);
+            --shadow-lg: 0 24px 60px rgba(33, 48, 42, 0.10);
+            --radius-sm: 10px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --radius-xl: 26px;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        body.admin-page {
+            margin: 0;
+            min-height: 100vh;
+            color: var(--text);
+            font-family: "Cairo", "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+            background:
+                radial-gradient(circle at 88% 8%, rgba(111, 137, 123, 0.14), transparent 34%),
+                radial-gradient(circle at 12% 92%, rgba(111, 137, 123, 0.09), transparent 30%),
+                var(--bg);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ================= LOGIN ================= */
+        .admin-login {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 28px 18px;
+        }
+
+        .login-shell {
+            width: min(440px, 100%);
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 40px 34px 34px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .login-brand {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .login-logo {
+            width: 68px;
+            height: 68px;
+            padding: 8px;
+            border-radius: 20px;
+            background: var(--sage-tint);
+            border: 1px solid var(--border);
+            display: grid;
+            place-items: center;
+            margin-bottom: 14px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .login-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .login-card h1 {
+            margin: 0;
+            color: var(--sage-deep);
+            font-family: "DM Sans", "Cairo", sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .login-subtitle {
+            margin: 6px 0 0;
+            color: var(--text-soft);
+            font-size: 14px;
+        }
+
+        .login-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 0 0 24px;
+        }
+
+        .admin-form {
+            display: grid;
+            gap: 18px;
+        }
+
+        .form-group {
+            display: grid;
+            gap: 7px;
+        }
+
+        .form-group label {
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 700;
+            text-align: start;
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        .input-wrap i {
+            position: absolute;
+            inset-inline-start: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--muted);
+            font-size: 14px;
+            pointer-events: none;
+            transition: color 0.2s ease;
+        }
+
+        .input-wrap input {
+            padding-inline-start: 42px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-md);
+            background: var(--surface-soft);
+            color: var(--text);
+            padding: 12px 14px;
+            font: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .form-group input:hover,
+        .form-group textarea:hover,
+        .form-group select:hover {
+            border-color: #aebfb5;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--sage);
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(111, 137, 123, 0.14);
+        }
+
+        .input-wrap:focus-within i {
+            color: var(--sage-deep);
+        }
+
+        .form-group input[readonly] {
+            background: #eef2ef;
+            color: var(--muted);
+            cursor: not-allowed;
+        }
+
+        .form-group textarea {
+            min-height: 98px;
+            resize: vertical;
+            line-height: 1.7;
+        }
+
+        .form-group .hint {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .login-submit {
+            width: 100%;
+            justify-content: center;
+            padding: 13px 20px;
+            margin-top: 4px;
+            font-size: 15px;
+        }
+
+        .login-foot {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 22px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .login-foot i {
+            color: var(--sage);
+        }
+
+        .back-site-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            width: 100%;
+            margin-top: 16px;
+            color: var(--sage-deep);
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            opacity: 0.85;
+            transition: opacity 0.2s ease;
+        }
+
+        .back-site-link:hover {
+            opacity: 1;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        /* ================= BUTTONS ================= */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: 1px solid transparent;
+            border-radius: 12px;
+            padding: 10px 18px;
+            background: var(--sage-deep);
+            color: #fff;
+            font: inherit;
+            font-size: 13.5px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.16s ease, background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .btn:hover {
+            background: var(--sage-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(51, 74, 64, 0.18);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn.secondary {
+            background: #6c7d76;
+        }
+
+        .btn.danger {
+            background: var(--red-bg);
+            border-color: var(--red-border);
+            color: var(--red);
+        }
+
+        .btn.danger:hover {
+            background: var(--red);
+            border-color: var(--red);
+            color: #fff;
+            box-shadow: 0 8px 20px rgba(185, 79, 79, 0.22);
+        }
+
+        .btn.light {
+            background: var(--sage-tint);
+            border-color: #d6e2da;
+            color: var(--sage-deep);
+        }
+
+        .btn.light:hover {
+            background: #dfe9e3;
+            box-shadow: 0 4px 12px rgba(51, 74, 64, 0.08);
+        }
+
+        .actions .btn {
+            padding: 7px 13px;
+            font-size: 12.5px;
+            border-radius: 10px;
+        }
+
+        .error,
+        .success {
+            display: none;
+            margin-top: 12px;
+            padding: 12px 15px;
+            border-radius: 12px;
+            font-size: 13.5px;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+
+        .error {
+            background: var(--red-bg);
+            border: 1px solid var(--red-border);
+            color: #963838;
+        }
+
+        .success {
+            background: var(--green-bg);
+            border: 1px solid #c9e3d3;
+            color: var(--green-text);
+        }
+
+        /* ================= HEADER ================= */
+        .admin-header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+            padding: 14px max(4%, 20px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+        }
+
+        .admin-brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .admin-brand-mark {
+            width: 44px;
+            height: 44px;
+            padding: 6px;
+            border-radius: 13px;
+            background: var(--sage-tint);
+            border: 1px solid var(--border);
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+
+        .admin-brand-mark img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .admin-brand h1 {
+            margin: 0;
+            color: var(--sage-deep);
+            font-family: "DM Sans", "Cairo", sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            line-height: 1.15;
+        }
+
+        .admin-brand small {
+            display: block;
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 2px;
+        }
+
+        .admin-actions,
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* ================= LAYOUT ================= */
+        .admin-container {
+            width: min(1320px, 92%);
+            margin: 28px auto 70px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 20px 22px;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--border-strong);
+            box-shadow: var(--shadow-md);
+        }
+
+        .stat-card span {
+            display: block;
+            color: var(--text-soft);
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .stat-card strong {
+            display: block;
+            font-family: "DM Sans", "Cairo", sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1.1;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 15px;
+            display: grid;
+            place-items: center;
+            font-size: 19px;
+            flex-shrink: 0;
+            background: var(--sage-tint);
+            color: var(--sage-deep);
+        }
+
+        .stat-card.is-amber .stat-icon {
+            background: var(--amber-bg);
+            color: var(--amber-text);
+        }
+
+        .stat-card.is-green .stat-icon {
+            background: var(--green-bg);
+            color: var(--green-text);
+        }
+
+        /* ================= TABS ================= */
+        .admin-tabs {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px;
+            margin-bottom: 22px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: var(--shadow-sm);
+            max-width: 100%;
+            overflow-x: auto;
+        }
+
+        .admin-tabs .btn {
+            background: transparent;
+            border-color: transparent;
+            color: var(--text-soft);
+            padding: 10px 20px;
+            border-radius: 11px;
+            box-shadow: none;
+            font-size: 14px;
+        }
+
+        .admin-tabs .btn:hover {
+            background: var(--surface-soft);
+            color: var(--sage-deep);
+            transform: none;
+            box-shadow: none;
+        }
+
+        .admin-tabs .btn.active {
+            background: var(--sage-deep);
+            color: #fff;
+            box-shadow: 0 6px 16px rgba(51, 74, 64, 0.2);
+        }
+
+        /* ================= PANELS ================= */
+        .admin-panel {
+            display: none;
+            gap: 20px;
+        }
+
+        .admin-panel.active {
+            display: grid;
+        }
+
+        .panel-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 26px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .panel-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #edf2ee;
+        }
+
+        .panel-head h2 {
+            margin: 0;
+            color: var(--text);
+            font-size: 19px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .panel-head h2 i {
+            color: var(--sage);
+            font-size: 17px;
+        }
+
+        .panel-head small {
+            color: var(--muted);
+            font-size: 12.5px;
+        }
+
+        .admin-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px 18px;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        .form-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding-top: 4px;
+        }
+
+        /* ================= TABLES ================= */
+        .table-wrap {
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+        }
+
+        .admin-table {
+            width: 100%;
+            min-width: 820px;
+            border-collapse: collapse;
+        }
+
+        .admin-table th,
+        .admin-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #edf2ee;
+            text-align: right;
+            vertical-align: middle;
+            font-size: 13.5px;
+        }
+
+        .admin-table tbody tr:last-child td {
+            border-bottom: 0;
+        }
+
+        .admin-table th {
+            color: var(--sage-deep);
+            background: var(--surface-soft);
+            font-size: 12.5px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .admin-table tbody tr {
+            transition: background-color 0.15s ease;
+        }
+
+        .admin-table tbody tr:hover {
+            background: #f9fbfa;
+        }
+
+        .admin-table td small {
+            color: var(--muted);
+            font-size: 11.5px;
+        }
+
+        /* ================= STATUS PILLS ================= */
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .status::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        .status-pending {
+            background: var(--amber-bg);
+            color: var(--amber-text);
+        }
+
+        .status-confirmed {
+            background: var(--green-bg);
+            color: var(--green-text);
+        }
+
+        .status-cancelled {
+            background: var(--red-bg);
+            color: #9c3d3d;
+        }
+
+        /* ================= LIST ITEMS ================= */
+        #providerRows,
+        #topicRows {
+            display: grid;
+            gap: 10px;
+        }
+
+        .admin-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 15px 18px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            background: var(--surface-soft);
+            transition: border-color 0.18s ease, background-color 0.18s ease;
+        }
+
+        .admin-item:hover {
+            border-color: var(--border-strong);
+            background: #fff;
+        }
+
+        .admin-item strong {
+            display: block;
+            color: var(--text);
+            font-size: 15px;
+        }
+
+        .admin-item small {
+            display: block;
+            color: var(--muted);
+            font-size: 12.5px;
+            margin-top: 2px;
+        }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 960px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 760px) {
+            .admin-header {
+                flex-wrap: wrap;
+                padding: 14px 16px;
+            }
+
+            .admin-container {
+                width: 94%;
+                margin: 20px auto 50px;
+            }
+
+            .admin-tabs {
+                display: flex;
+                width: 100%;
+            }
+
+            .admin-tabs .btn {
+                flex: 1 0 auto;
+                padding: 9px 14px;
+                font-size: 13px;
+            }
+
+            .panel-card {
+                padding: 20px 16px;
+            }
+
+            .admin-form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full {
+                grid-column: auto;
+            }
+
+            .admin-item {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .admin-item .actions {
+                justify-content: flex-start;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .login-card {
+                padding: 32px 22px 26px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-actions {
+                width: 100%;
+            }
+
+            .admin-actions .btn {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+
+<body class="admin-page">
+    <!-- ================= LOGIN ================= -->
+    <section id="login" class="admin-login">
+        <div class="login-shell">
+            <div class="login-card">
+                <div class="login-brand">
+                    <div class="login-logo">
+                        <img src="logo.png" alt="MindCare">
+                    </div>
+                    <h1>MindCare</h1>
+                    <p class="login-subtitle">تسجيل الدخول إلى لوحة الإدارة</p>
+                </div>
+
+                <div class="login-divider"></div>
+
+                <form id="loginForm" class="admin-form">
+                    <div class="form-group">
+                        <label for="email">البريد الإلكتروني</label>
+                        <div class="input-wrap">
+                            <i class="fa-regular fa-envelope"></i>
+                            <input id="email" type="email" autocomplete="email" dir="ltr" placeholder="name@example.com" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">كلمة المرور</label>
+                        <div class="input-wrap">
+                            <i class="fa-solid fa-lock"></i>
+                            <input id="password" type="password" autocomplete="current-password" dir="ltr" placeholder="••••••••" required>
+                        </div>
+                    </div>
+                    <button class="btn login-submit" type="submit">
+                        <span>تسجيل الدخول</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                    <div id="loginError" class="error" role="alert"></div>
+                </form>
+
+                <div class="login-foot">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>دخول مخصص للمشرفين عبر Firebase Auth</span>
+                </div>
+            </div>
+
+            <a class="back-site-link" href="index.html">
+                <i class="fa-solid fa-globe"></i>
+                <span>العودة إلى الموقع الرئيسي</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- ================= DASHBOARD ================= -->
+    <div id="app" hidden>
+        <header class="admin-header">
+            <div class="admin-brand">
+                <div class="admin-brand-mark">
+                    <img src="logo.png" alt="MindCare">
+                </div>
+                <div>
+                    <h1>MindCare</h1>
+                    <small>لوحة إدارة الحجوزات والمحتوى</small>
+                </div>
+            </div>
+            <div class="admin-actions">
+                <a class="btn light" href="index.html">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    <span>عرض الموقع</span>
+                </a>
+                <button id="logout" class="btn danger" type="button">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>تسجيل الخروج</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="admin-container">
+            <section class="stats-grid" aria-label="إحصائيات سريعة">
+                <div class="stat-card">
+                    <div>
+                        <span>إجمالي الحجوزات</span>
+                        <strong id="bookingCount">0</strong>
+                    </div>
+                    <div class="stat-icon"><i class="fa-regular fa-calendar-check"></i></div>
+                </div>
+                <div class="stat-card is-amber">
+                    <div>
+                        <span>قيد المراجعة</span>
+                        <strong id="pendingCount">0</strong>
+                    </div>
+                    <div class="stat-icon"><i class="fa-regular fa-clock"></i></div>
+                </div>
+                <div class="stat-card is-green">
+                    <div>
+                        <span>المواعيد المتاحة</span>
+                        <strong id="slotCount">0</strong>
+                    </div>
+                    <div class="stat-icon"><i class="fa-regular fa-calendar-plus"></i></div>
+                </div>
+                <div class="stat-card">
+                    <div>
+                        <span>الأقسام النشطة</span>
+                        <strong id="topicCount">0</strong>
+                    </div>
+                    <div class="stat-icon"><i class="fa-solid fa-layer-group"></i></div>
+                </div>
+            </section>
+
+            <nav class="admin-tabs" aria-label="أقسام الإدارة">
+                <button class="btn active" type="button" data-tab="bookings">
+                    <i class="fa-regular fa-calendar-check"></i>
+                    <span>الحجوزات</span>
+                </button>
+                <button class="btn light" type="button" data-tab="slots">
+                    <i class="fa-regular fa-clock"></i>
+                    <span>المواعيد</span>
+                </button>
+                <button class="btn light" type="button" data-tab="providers">
+                    <i class="fa-solid fa-user-doctor"></i>
+                    <span>المختصون</span>
+                </button>
+                <button class="btn light" type="button" data-tab="topics">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>الأقسام</span>
+                </button>
+            </nav>
+
+            <!-- Bookings -->
+            <section id="panel-bookings" class="admin-panel active">
+                <div class="panel-card">
+                    <div class="panel-head">
+                        <h2><i class="fa-regular fa-calendar-check"></i> الحجوزات</h2>
+                        <small>تُحدَّث القائمة تلقائيًا عند وصول حجز جديد</small>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>العميل</th>
+                                    <th>الهاتف</th>
+                                    <th>المختص</th>
+                                    <th>الموعد</th>
+                                    <th>الرسالة</th>
+                                    <th>الحالة</th>
+                                    <th>إجراء</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bookingRows">
+                                <tr>
+                                    <td colspan="7">جاري التحميل...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slots -->
+            <section id="panel-slots" class="admin-panel">
+                <div class="panel-card">
+                    <div class="panel-head">
+                        <h2><i class="fa-regular fa-calendar-plus"></i> إضافة مواعيد متاحة</h2>
+                    </div>
+                    <form id="slotForm" class="admin-form-grid">
+                        <div class="form-group">
+                            <label for="slotProvider">المختص</label>
+                            <select id="slotProvider" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="slotDate">التاريخ</label>
+                            <input id="slotDate" type="date" required>
+                        </div>
+                        <div class="form-group full">
+                            <label for="slotTimes">الأوقات</label>
+                            <input id="slotTimes" dir="ltr" placeholder="10:00, 11:00, 12:00" required>
+                            <small class="hint">افصل بين الأوقات بفاصلة بصيغة 24 ساعة (مثال: 10:00, 14:30)</small>
+                        </div>
+                        <div class="full">
+                            <div class="form-actions">
+                                <button class="btn" type="submit">
+                                    <i class="fa-solid fa-plus"></i>
+                                    <span>إضافة المواعيد</span>
+                                </button>
+                            </div>
+                            <div id="slotMessage" class="success"></div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="panel-card">
+                    <div class="panel-head">
+                        <h2><i class="fa-regular fa-clock"></i> المواعيد الحالية</h2>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>المختص</th>
+                                    <th>التاريخ</th>
+                                    <th>الوقت</th>
+                                    <th>الحالة</th>
+                                    <th>إجراء</th>
+                                </tr>
+                            </thead>
+                            <tbody id="slotRows"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Providers -->
+            <section id="panel-providers" class="admin-panel">
+                <div class="panel-card">
+                    <div class="panel-head">
+                        <h2 id="providerFormTitle">إضافة مختص</h2>
+                    </div>
+                    <form id="providerForm" class="admin-form-grid">
+                        <div class="form-group">
+                            <label for="providerNameAr">الاسم بالعربية</label>
+                            <input id="providerNameAr" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="providerNameEn">Name (English)</label>
+                            <input id="providerNameEn" dir="ltr">
+                        </div>
+                        <div class="form-group">
+                            <label for="providerSpecialtyAr">الصفة</label>
+                            <input id="providerSpecialtyAr">
+                        </div>
+                        <div class="form-group">
+                            <label for="providerSpecialtyEn">Title (English)</label>
+                            <input id="providerSpecialtyEn" dir="ltr">
+                        </div>
+                        <div class="form-group">
+                            <label for="providerQualificationsAr">المؤهلات الأكاديمية</label>
+                            <textarea id="providerQualificationsAr"></textarea>
+                            <small class="hint">سطر لكل نقطة</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="providerQualificationsEn">Academic qualifications (English)</label>
+                            <textarea id="providerQualificationsEn" dir="ltr"></textarea>
+                            <small class="hint">one line per point</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="providerBioAr">عن المعالجة</label>
+                            <textarea id="providerBioAr"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="providerBioEn">About the therapist (English)</label>
+                            <textarea id="providerBioEn" dir="ltr"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="providerAreasAr">المجالات ومحاور الدعم</label>
+                            <textarea id="providerAreasAr"></textarea>
+                            <small class="hint">سطر لكل نقطة</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="providerAreasEn">Areas of support (English)</label>
+                            <textarea id="providerAreasEn" dir="ltr"></textarea>
+                            <small class="hint">one line per point</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="providerApproachAr">المنهج العلاجي</label>
+                            <textarea id="providerApproachAr"></textarea>
+                            <small class="hint">سطر لكل نقطة</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="providerApproachEn">Therapeutic approach (English)</label>
+                            <textarea id="providerApproachEn" dir="ltr"></textarea>
+                            <small class="hint">one line per point</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="providerPhilosophyAr">فلسفة العمل</label>
+                            <textarea id="providerPhilosophyAr"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="providerPhilosophyEn">Work philosophy (English)</label>
+                            <textarea id="providerPhilosophyEn" dir="ltr"></textarea>
+                        </div>
+                        <div class="full">
+                            <div class="form-actions">
+                                <button class="btn" type="submit" id="providerSubmit">إضافة المختص</button>
+                                <button class="btn light" type="button" id="providerCancelEdit" hidden>إلغاء التعديل</button>
+                            </div>
+                            <div id="providerMessage" class="success"></div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="panel-card">
+                    <div class="panel-head">
+                        <h2><i class="fa-solid fa-user-doctor"></i> المختصون</h2>
+                    </div>
+                    <div id="providerRows"></div>
+                </div>
+            </section>
+
+            <!-- Topics -->
+            <section id="panel-topics" class="admin-panel">
+                <div class="panel-card">
+                    <div class="panel-head">
+                        <h2 id="topicFormTitle">إضافة قسم</h2>
+                    </div>
+                    <form id="topicForm" class="admin-form-grid">
+                        <div class="form-group">
+                            <label for="topicKey">المعرّف</label>
+                            <input id="topicKey" placeholder="my-topic" dir="ltr" required>
+                            <small class="hint">حروف إنجليزية وأرقام وشرطة (-) فقط. القسم بمعرّف جديد يظهر كقسم إضافي في الموقع.</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="topicTitleAr">العنوان بالعربية</label>
+                            <input id="topicTitleAr" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="topicTitleEn">Title (English)</label>
+                            <input id="topicTitleEn" dir="ltr">
+                        </div>
+                        <div class="form-group">
+                            <label for="topicDescriptionAr">الوصف</label>
+                            <textarea id="topicDescriptionAr"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="topicDescriptionEn">Description (English)</label>
+                            <textarea id="topicDescriptionEn" dir="ltr"></textarea>
+                        </div>
+                        <div class="full">
+                            <div class="form-actions">
+                                <button class="btn" type="submit" id="topicSubmit">حفظ القسم</button>
+                                <button class="btn light" type="button" id="topicCancelEdit" hidden>إلغاء التعديل</button>
+                            </div>
+                            <div id="topicMessage" class="success"></div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="panel-card">
+                    <div class="panel-head">
+                        <h2><i class="fa-solid fa-layer-group"></i> الأقسام الحالية</h2>
+                    </div>
+                    <div id="topicRows"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="firebase-config.js?v=20261222"></script>
+    <script type="module" src="admin-firebase.js?v=20261222"></script>
+</body>
+
+</html>
