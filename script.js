@@ -1054,29 +1054,29 @@ document.addEventListener("DOMContentLoaded", () => {
                             "Graduate of the Clinical Psychology program",
                             "Holds a diploma in Clinical Psychology"
                     ],
-                    "bioAr": "أخصائية نفسية إكلينيكية متخصصة في التقييم النفسي وتطبيق وتفسير المقاييس الإكلينيكية المعتمدة والعلاج النفسي. تقدم الدعم للأفراد في حالات الاكتئاب، القلق، الوسواس القهري، اضطرابات الشخصية، والتنظيم الانفعالي، مع بناء خطة علاجية فردية قائمة على أسس علمية دقيقة.",
-                    "bioEn": "A clinical psychologist specializing in psychological assessment, administering and interpreting accredited clinical scales, and clinical therapy. She supports individuals with depression, anxiety, OCD, personality disorders, and emotional regulation through individualized, evidence-based treatment plans.",
+                    "bioAr": "أخصائية نفسية إكلينيكية متخصصة في تقديم الدعم والتقييم النفسي والعلاج الإكلينيكي. تركز على مساعدة الأفراد في التعامل مع مشاعر القلق، التنظيم الانفعالي، الضغوط النفسية، وتحديات العلاقات، وتطوير مهارات التكيف والنمو الذاتي.",
+                    "bioEn": "A clinical psychologist specializing in psychological support, assessment, and clinical therapy. She focuses on helping individuals cope with feelings of anxiety, emotional regulation, psychological stress, and relationship challenges, and on developing coping skills and personal growth.",
                     "areasAr": [
-                            "الاكتئاب، القلق، والوسواس القهري",
-                            "تقييم اضطرابات وسمات الشخصية",
-                            "تقييم الذكاء والقدرات العقلية والسلوك التكيفي",
-                            "التنظيم الانفعالي، تقدير الذات، وتحديات العلاقات"
+                            "اضطرابات القلق والتوتر",
+                            "التنظيم الانفعالي وإدارة المشاعر",
+                            "تقدير الذات والنمو الشخصي",
+                            "العلاقات والضغوط النفسية"
                     ],
                     "areasEn": [
-                            "Depression, anxiety, and OCD",
-                            "Personality disorder and trait assessment",
-                            "Intelligence, cognitive, and adaptive behavior assessment",
-                            "Emotional regulation, self-esteem, and relationship challenges"
+                            "Anxiety and stress disorders",
+                            "Emotional regulation and managing feelings",
+                            "Self-esteem and personal growth",
+                            "Relationships and psychological stress"
                     ],
                     "approachAr": [
                             "العلاج المعرفي السلوكي (CBT)",
                             "العلاج الجدلي السلوكي (DBT)",
-                            "تطبيق المقاييس الإكلينيكية المعتمدة (بيك، تايلور، SCID-II، بينيه 5، فينلاند، ييل براون، أيزنك)"
+                            "التقييمات والاختبارات النفسية الإكلينيكية المعتمدة"
                     ],
                     "approachEn": [
                             "Cognitive Behavioral Therapy (CBT)",
                             "Dialectical Behavior Therapy (DBT)",
-                            "Accredited clinical scales (BDI-II, TMAS, SCID-II, SB5, Vineland, Y-BOCS, EPQ)"
+                            "Accredited clinical psychological assessments and tests"
                     ],
                     "philosophyAr": "أؤمن أن رحلة التعافي تبدأ من توفير مساحة آمنة وخالية من الأحكام، لنعمل معًا وفق أسس علمية ودقيقة على فهم أسباب الضغط النفسي واستعادة التوازن والصحة النفسية.",
                     "philosophyEn": "I believe that the journey of recovery begins with providing a safe, judgment-free space, so that together we can work, on precise scientific foundations, to understand the causes of psychological stress and restore balance and mental health."
@@ -1095,29 +1095,27 @@ document.addEventListener("DOMContentLoaded", () => {
                             "Graduate of the Clinical Psychology program",
                             "Holds a diploma in Clinical Psychology"
                     ],
-                    "bioAr": "أخصائية نفسية إكلينيكية متخصصة في تقديم الدعم والعلاج النفسي والتقييم باستخدام المقاييس الإكلينيكية المعتمدة. تساعد الأفراد على فهم ذواتهم والتعامل مع القلق، الاكتئاب، الضغوط اليومية، الوسواس القهري، وتحديات الشخصية والعلاقات، وبناء مهارات تكيف صحية ومتوازنة.",
-                    "bioEn": "A clinical psychologist specializing in psychological support, therapy, and assessment using accredited clinical scales. She helps individuals build self-understanding and navigate anxiety, depression, daily stress, OCD, and personality and relationship challenges while developing healthy, balanced coping skills.",
+                    "bioAr": "أخصائية نفسية إكلينيكية تركز على تقديم الدعم النفسي للأفراد لمساعدتهم على التعامل مع التوتر اليومي، رفع تقدير الذات، تجاوز التحديات الحياتية، وبناء علاقات صحية ومتوازنة.",
+                    "bioEn": "A clinical psychologist who focuses on providing psychological support to individuals, helping them cope with everyday stress, raise self-esteem, overcome life challenges, and build healthy, balanced relationships.",
                     "areasAr": [
-                            "إدارة القلق والاكتئاب والتوتر اليومي",
-                            "التقييم النفسي وسمات الشخصية",
-                            "دعم حالات الوسواس القهري والسلوك التكيفي",
-                            "تعزيز تقدير الذات والعلاقات الإنسانية"
+                            "إدارة التوتر والضغوط اليومية",
+                            "تعزيز تقدير الذات والنمو الشخصي",
+                            "العلاقات الإنسانية والتواصل",
+                            "التكيف مع المتغيرات الحياتية"
                     ],
                     "areasEn": [
-                            "Managing anxiety, depression, and daily stress",
-                            "Psychological assessment and personality traits",
-                            "Support for OCD and adaptive behavior",
-                            "Strengthening self-esteem and interpersonal relationships"
+                            "Managing stress and daily pressures",
+                            "Strengthening self-esteem and personal growth",
+                            "Human relationships and communication",
+                            "Adapting to life changes"
                     ],
                     "approachAr": [
                             "العلاج المعرفي السلوكي (CBT)",
-                            "الإرشاد النفسي والتقييم الإكلينيكي المتخصص",
-                            "استخدام المقاييس النفسية المعتمدة (بيك، تايلور، ييل براون، أيزنك، فينلاند، بينيه 5، SCID-II)"
+                            "أساليب الإرشاد والتقييم النفسي الإكلينيكي"
                     ],
                     "approachEn": [
                             "Cognitive Behavioral Therapy (CBT)",
-                            "Specialized psychological counseling and clinical assessment",
-                            "Accredited psychological scales (BDI-II, TMAS, Y-BOCS, EPQ, Vineland, SB5, SCID-II)"
+                            "Counseling methods and clinical psychological assessment"
                     ],
                     "philosophyAr": "نعمل معًا في مساحة قائمة على التقبل والدعم خطوة بخطوة لمساعدتك على فهم نفسك بشكل أفضل وتحقيق التوازن النفسي.",
                     "philosophyEn": "Together we work in a space built on acceptance and support, step by step, to help you better understand yourself and achieve psychological balance."
@@ -2619,7 +2617,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     const revealTargets = document.querySelectorAll(
-        "main section, .topic-card, .specialist-card, .step-card, .faq-item, .article-card, .approach-card, .scale-card, .privacy-section"
+        "main section, .topic-card, .specialist-card, .step-card, .faq-item, .article-card, .approach-card, .privacy-section"
     );
 
     revealTargets.forEach((element, index) => {

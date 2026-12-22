@@ -7,7 +7,7 @@ service cloud.firestore {
 
     function isAdmin() {
       return signedIn()
-        && request.auth.uid == "70WNrO5zubWwSxegfpSPRkCIfhw1";
+        && request.auth.uid == "REPLACE_WITH_YOUR_ADMIN_UID";
     }
 
     function validPhone(phone) {
