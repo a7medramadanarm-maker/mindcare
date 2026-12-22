@@ -1,4 +1,4 @@
-here// MindCare Firebase configuration
+// MindCare Firebase configuration
 // Firebase Web configuration is safe to ship in the browser; protect data with Firestore Rules.
 const firebaseConfig = {
     apiKey: "AIzaSyD6E8kmMBKOGlip9zACDYTTPEf54FxvBZ4",
