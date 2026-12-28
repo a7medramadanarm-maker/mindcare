@@ -1692,6 +1692,68 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const specEsc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
 
+    function specStripPrefix(name) {
+        return String(name || "")
+            .replace(/^(?:المعالجة|المعالج|الأخصائية|الأخصائي|أخصائية|أخصائي|دكتور|دكتورة|د\.|أ\.|Psy|Psychologist|Dr\.?)\s*[\/:\-–—.]?\s*/i, "")
+            .replace(/\s+/g, " ")
+            .trim();
+    }
+
+    function specCleanSpecialty(text, compact = false) {
+        let value = String(text || "").replace(/\s+/g, " ").trim();
+        if (compact && currentLanguage === "ar") {
+            value = value.replace(/\s*\([A-Za-z][^)]*\)\s*/g, " ").replace(/\s+/g, " ").trim();
+        }
+        return value;
+    }
+
+    function specSplitBullets(raw) {
+        return String(raw || "")
+            .split(/(?:\s*[•●▪◦]\s*|\r?\n+|\s+[-–—]\s+)/)
+            .map(part => part.replace(/^[\-–—*]\s*/, "").replace(/\s+/g, " ").trim())
+            .filter(Boolean);
+    }
+
+    function specParseEmbeddedProfile(text) {
+        const s = String(text || "").replace(/\s+/g, " ").trim();
+        if (!s) return null;
+        const defs = [
+            ["name", /(?:^|\s)(?:الاسم|Name)\s*:\s*/i],
+            ["specialty", /(?:^|\s)(?:الصفة|المسمى الوظيفي|Title|Role)\s*:\s*/i],
+            ["qualifications", /(?:^|\s)(?:المؤهلات الأكاديمية|Academic Qualifications?)\s*:\s*/i],
+            ["bio", /(?:^|\s)(?:عن المعالجة|عن المعالج|عن المختص|نبذة|About the (?:Therapist|Therapy|Specialist|Psychologist))\s*:\s*/i],
+            ["areas", /(?:^|\s)(?:المجالات ومحاور الدعم|المجالات|Areas of Support)\s*:\s*/i],
+            ["approach", /(?:^|\s)(?:المنهج العلاجي|الأساليب العلاجية|Therapeutic Approach)\s*:\s*/i],
+            ["philosophy", /(?:^|\s)(?:فلسفة العمل|Work Philosophy)\s*:\s*/i]
+        ];
+        const hits = [];
+        defs.forEach(([key, re]) => {
+            const match = re.exec(s);
+            if (match) hits.push({ key, start: match.index, contentStart: match.index + match[0].length });
+        });
+        if (hits.length < 2) return null;
+        hits.sort((a, b) => a.start - b.start);
+        const parsed = {};
+        for (let i = 0; i < hits.length; i++) {
+            const end = i + 1 < hits.length ? hits[i + 1].start : s.length;
+            const value = s.slice(hits[i].contentStart, end).trim();
+            if (!value) continue;
+            if (["qualifications", "areas", "approach"].includes(hits[i].key)) {
+                parsed[hits[i].key] = specSplitBullets(value);
+            } else if (hits[i].key === "philosophy") {
+                parsed[hits[i].key] = value.replace(/^["“”'‘’]+|["“”'‘’]+$/g, "").trim();
+            } else {
+                parsed[hits[i].key] = value;
+            }
+        }
+        return parsed;
+    }
+
+    function specIsGenericSpecialty(value) {
+        const v = String(value || "").toLowerCase().trim();
+        return !v || ["العلاج النفسي", "الدعم النفسي", "psychotherapy", "mental health", "therapy"].includes(v);
+    }
+
     /* the text in the current language; falls back to the other language if this one is empty */
     function specPick(item, field) {
         const primary = item[field + (currentLanguage === "en" ? "En" : "Ar")];
@@ -1702,54 +1764,88 @@ document.addEventListener("DOMContentLoaded", () => {
         return Array.isArray(primary) || Array.isArray(secondary) ? [] : "";
     }
 
+    function specDisplayName(item) {
+        const raw = String(specPick(item, "name") || "").trim();
+        return specStripPrefix(raw) || raw;
+    }
+
     function specInitial(item) {
-        const name = String(specPick(item, "name") || "").trim();
+        const name = specDisplayName(item);
         return name ? Array.from(name)[0].toUpperCase() : "";
     }
 
     function specLabels() {
         return currentLanguage === "en"
-            ? { view: "View profile", book: "Book an appointment", booking: "Book an Appointment", qualifications: "Academic Qualifications", about: "About the Therapist", areas: "Areas of Support", approach: "Therapeutic Approach", philosophy: "Work Philosophy" }
-            : { view: "عرض الملف", book: "احجز موعد", booking: "احجز موعدًا", qualifications: "المؤهلات الأكاديمية", about: "عن المعالجة", areas: "المجالات ومحاور الدعم", approach: "المنهج العلاجي", philosophy: "فلسفة العمل" };
+            ? {
+                view: "View profile",
+                book: "Book session",
+                booking: "Book an Appointment",
+                qualifications: "Academic Qualifications",
+                about: "About the Therapist",
+                areas: "Areas of Support",
+                approach: "Therapeutic Approach",
+                philosophy: "Work Philosophy",
+                verified: "Verified specialist"
+            }
+            : {
+                view: "عرض الملف",
+                book: "احجز موعد",
+                booking: "احجز موعدًا",
+                qualifications: "المؤهلات الأكاديمية",
+                about: "عن المعالجة",
+                areas: "المجالات ومحاور الدعم",
+                approach: "المنهج العلاجي",
+                philosophy: "فلسفة العمل",
+                verified: "مختصة معتمدة"
+            };
+    }
+
+    function specMethodBadges(item) {
+        const approach = specPick(item, "approach");
+        if (!Array.isArray(approach) || !approach.length) return [];
+        const badges = [];
+        approach.forEach(line => {
+            const text = String(line || "");
+            if (/\bCBT\b/i.test(text) && !badges.includes("CBT")) badges.push("CBT");
+            if (/\bDBT\b/i.test(text) && !badges.includes("DBT")) badges.push("DBT");
+        });
+        const hasScales = approach.some(line => /مقاييس|اختبارات|تقييم|scales?|assessment/i.test(String(line || "")));
+        if (hasScales) {
+            badges.push(currentLanguage === "en" ? "Clinical Scales" : "المقاييس الإكلينيكية");
+        }
+        return badges.slice(0, 3);
     }
 
     function specialistCardHtml(item) {
         const labels = specLabels();
+        const name = specDisplayName(item);
+        const specialty = specCleanSpecialty(specPick(item, "specialty"), true);
+        const bio = String(specPick(item, "bio") || "").trim();
+        const areas = specPick(item, "areas");
+        const tags = Array.isArray(areas) ? areas.slice(0, 3) : [];
+        const methods = specMethodBadges(item);
+
         return `
             <article class="specialist-card" data-specialist="${specEsc(item.id)}">
-                <div class="specialist-avatar">${specEsc(specInitial(item))}</div>
-                <div class="specialist-content">
-                    <span class="specialist-label">${specEsc(specPick(item, "specialty"))}</span>
-                    <h3>${specEsc(specPick(item, "name"))}</h3>
-                    <p>${specEsc(specPick(item, "bio"))}</p>
-                    <div class="specialist-actions">
-                        <button class="btn btn-soft" type="button" data-provider="${specEsc(item.id)}">${labels.view}</button>
-                        <button class="btn btn-primary" type="button" data-specialist-book="${specEsc(item.bookingKey)}">${labels.book}</button>
+                <div class="specialist-card-top">
+                    <div class="specialist-avatar">${specEsc(specInitial(item))}</div>
+                    <div class="specialist-meta">
+                        <span class="specialist-label">${specEsc(specialty)}</span>
+                        <h3>${specEsc(name)}</h3>
                     </div>
+                </div>
+                ${bio ? `<p class="specialist-bio">${specEsc(bio)}</p>` : ""}
+                ${tags.length ? `<div class="specialist-tags">${tags.map(tag => `<span class="specialist-tag">${specEsc(tag)}</span>`).join("")}</div>` : ""}
+                ${methods.length ? `<div class="specialist-methods"><i class="fa-solid fa-compass"></i><span>${methods.map(specEsc).join(" · ")}</span></div>` : ""}
+                <div class="specialist-actions">
+                    <button class="btn btn-soft" type="button" data-provider="${specEsc(item.id)}"><i class="fa-regular fa-id-card"></i> <span>${labels.view}</span></button>
+                    <button class="btn btn-primary" type="button" data-specialist-book="${specEsc(item.bookingKey)}"><i class="fa-regular fa-calendar-check"></i> <span>${labels.book}</span></button>
                 </div>
             </article>`;
     }
 
-    /* same cards as before: only the text is refreshed (language change); the cards are rebuilt only when the list of specialists changes */
     function renderSpecialistCards() {
         if (!specialistsGrid) return;
-        const labels = specLabels();
-        const cards = [...specialistsGrid.querySelectorAll(".specialist-card")];
-        const sameList = cards.length === specialists.length && cards.every((card, index) => card.dataset.specialist === specialists[index].id);
-        if (sameList) {
-            cards.forEach((card, index) => {
-                const item = specialists[index];
-                card.querySelector(".specialist-avatar").textContent = specInitial(item);
-                card.querySelector(".specialist-label").textContent = specPick(item, "specialty");
-                card.querySelector("h3").textContent = specPick(item, "name");
-                card.querySelector(".specialist-content p").textContent = specPick(item, "bio");
-                card.querySelector("[data-provider]").textContent = labels.view;
-                const book = card.querySelector("[data-specialist-book]");
-                book.textContent = labels.book;
-                book.dataset.specialistBook = item.bookingKey;
-            });
-            return;
-        }
         specialistsGrid.innerHTML = specialists.map(specialistCardHtml).join("");
         if (revealReady) specialistsGrid.querySelectorAll(".specialist-card").forEach(card => card.classList.add("mc-reveal", "is-visible"));
     }
@@ -1770,8 +1866,8 @@ document.addEventListener("DOMContentLoaded", () => {
             <div class="provider-modal-header">
                 <div class="provider-large-avatar">${specEsc(specInitial(item))}</div>
                 <div>
-                    <span class="modal-eyebrow">${specEsc(specPick(item, "specialty"))}</span>
-                    <h2>${specEsc(specPick(item, "name"))}</h2>
+                    <span class="modal-eyebrow">${specEsc(specCleanSpecialty(specPick(item, "specialty")))}</span>
+                    <h2>${specEsc(specDisplayName(item))}</h2>
                 </div>
             </div>
             <div class="provider-modal-body">
@@ -1811,22 +1907,52 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* Called by site-data.js with the specialists the owner manages in the dashboard.
-       Nothing set up there yet (or no connection): the built-in profiles above stay. */
+       Cleanly handles legacy concatenated bios from Firestore and preserves structured dashboard edits. */
     window.mindcareSetProviders = function (rows) {
         if (!Array.isArray(rows) || !rows.length) return;
-        const normalize = value => String(value || "").toLowerCase().replace(/\s+/g, " ").trim();
-        const builtInFor = row => builtInSpecialists.findIndex(base => [row.nameEn, row.nameAr].some(name => normalize(name) && [base.nameEn, base.nameAr].some(known => normalize(known) === normalize(name))));
+        const normalize = value => specStripPrefix(value).toLowerCase().replace(/\s+/g, " ").trim();
+        const builtInFor = row => builtInSpecialists.findIndex(base =>
+            [row.nameEn, row.nameAr].some(name => normalize(name) && [base.nameEn, base.nameAr].some(known => normalize(known) === normalize(name)))
+        );
         const filled = value => Array.isArray(value) ? value.length > 0 : Boolean(value && String(value).trim());
         const fields = ["nameAr", "nameEn", "specialtyAr", "specialtyEn", "qualificationsAr", "qualificationsEn", "bioAr", "bioEn", "areasAr", "areasEn", "approachAr", "approachEn", "philosophyAr", "philosophyEn"];
+
         const merged = rows.map(row => {
             const baseIndex = builtInFor(row);
             const base = baseIndex >= 0 ? builtInSpecialists[baseIndex] : {};
-            /* a built-in specialist keeps the owner's exact text until its profile is saved from the dashboard's new form (profileVersion 2) */
-            const useDashboardText = baseIndex < 0 || Number(row.profileVersion) >= 2;
-            const item = { id: row.id, bookingKey: row.id, order: baseIndex >= 0 ? baseIndex : 1000 + (row.createdAt && row.createdAt.seconds ? row.createdAt.seconds : 0) };
-            fields.forEach(field => { item[field] = useDashboardText && filled(row[field]) ? row[field] : base[field]; });
+            const parsedAr = specParseEmbeddedProfile(row.bioAr);
+            const parsedEn = specParseEmbeddedProfile(row.bioEn);
+            const hasLegacyBlob = Boolean(parsedAr || parsedEn);
+            const useDashboardText = (baseIndex < 0) || (Number(row.profileVersion) >= 2 && !hasLegacyBlob);
+
+            const item = {
+                id: row.id,
+                bookingKey: row.id,
+                order: baseIndex >= 0 ? baseIndex : 1000 + (row.createdAt && row.createdAt.seconds ? row.createdAt.seconds : 0)
+            };
+
+            fields.forEach(field => {
+                if (useDashboardText && filled(row[field])) item[field] = row[field];
+                else if (filled(base[field])) item[field] = base[field];
+                else item[field] = Array.isArray(row[field]) ? [] : "";
+            });
+
+            if (useDashboardText) {
+                [["Ar", parsedAr], ["En", parsedEn]].forEach(([suffix, parsed]) => {
+                    if (!parsed) return;
+                    if (parsed.bio) item["bio" + suffix] = parsed.bio;
+                    if (parsed.name && !filled(item["name" + suffix])) item["name" + suffix] = parsed.name;
+                    if (parsed.specialty && specIsGenericSpecialty(item["specialty" + suffix])) item["specialty" + suffix] = parsed.specialty;
+                    if (parsed.qualifications?.length && !filled(item["qualifications" + suffix])) item["qualifications" + suffix] = parsed.qualifications;
+                    if (parsed.areas?.length && !filled(item["areas" + suffix])) item["areas" + suffix] = parsed.areas;
+                    if (parsed.approach?.length && !filled(item["approach" + suffix])) item["approach" + suffix] = parsed.approach;
+                    if (parsed.philosophy && !filled(item["philosophy" + suffix])) item["philosophy" + suffix] = parsed.philosophy;
+                });
+            }
+
             return item;
         }).sort((a, b) => a.order - b.order);
+
         specialists = merged;
         renderSpecialistCards();
     };
